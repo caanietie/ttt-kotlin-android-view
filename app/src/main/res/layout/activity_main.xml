@@ -7,13 +7,123 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-    <TextView
+    <LinearLayout
+        android:id="@+id/main_toolbar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/icon_about"
+            android:contentDescription="About game"
+            android:onClick="aboutBtnClick"
+            android:tooltipText="About game" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/icon_settings"
+            android:contentDescription="Game settings"
+            android:onClick="settingsBtnClick"
+            android:tooltipText="Game settings" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/icon_exit"
+            android:contentDescription="Exit game"
+            android:onClick="exitBtnClick"
+            android:tooltipText="Exit game" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/play_exit_ll"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/main_toolbar">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="cursive"
+            android:text="Tic Tac Toe"
+            android:textAllCaps="true"
+            android:textSize="40sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="20dp"
+            android:contentDescription="game_logo"
+            android:minWidth="150dp"
+            android:minHeight="150dp"
+            android:src="@drawable/tictactoe_bg" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/play_exit_ll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:fontFamily="cursive"
+            android:onClick="singlePlayerBtn"
+            android:paddingVertical="10dp"
+            android:text="Single Player"
+            android:textAlignment="center"
+            android:textAllCaps="true"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:icon="@drawable/icon_person"
+            app:iconSize="30dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:fontFamily="cursive"
+            android:onClick="localPlayersBtn"
+            android:paddingVertical="10dp"
+            android:text="Two Local Players"
+            android:textAllCaps="true"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:icon="@drawable/icon_group"
+            app:iconSize="30dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:fontFamily="cursive"
+            android:onClick="exitBtnClick"
+            android:paddingVertical="10dp"
+            android:text="Two Remote Players"
+            android:textAllCaps="true"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:icon="@drawable/icon_remote"
+            app:iconSize="30dp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

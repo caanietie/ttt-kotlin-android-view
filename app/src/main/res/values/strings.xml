@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Tictactoe</string>
+    <string-array name="algorithm_types">
+        <item>Minimax</item>
+        <item>Alpha Beta</item>
+        <item>Rule Based</item>
+        <item>Easy</item>
+    </string-array>
+
+    <string-array name="color_theme">
+        <item>Dark</item>
+        <item>Light</item>
+        <item>System</item>
+    </string-array>
 </resources>

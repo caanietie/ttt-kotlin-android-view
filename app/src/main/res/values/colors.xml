@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+
+    <!-- button background + XO icon -->
+
+    <!-- dark_theme_color -->
+    <color name="dark_navy_blue">#1E2A3A</color> <!-- background -->
+    <color name="light_periwinkle">#7B8FB8</color>
+
+    <!-- light_theme_color -->
+    <color name="soft_white">#F5F7FA</color> <!-- background -->
+    <color name="dark_periwinkle">#5B6D9A</color>
 </resources>
