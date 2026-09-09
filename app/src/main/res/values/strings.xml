@@ -1,5 +1,19 @@
 <resources>
     <string name="app_name">Tictactoe</string>
+
+    <string name="draw">Draw!</string>
+
+    <string-array name="round_tv_text">
+        <item>Round #%d of #%d</item>
+        <item>Game Over</item>
+    </string-array>
+
+    <string-array name="restart_btn_text">
+        <item>Restart</item>
+        <item>Play Again</item>
+        <item>Start round #%d</item>
+    </string-array>
+
     <string-array name="algorithm_types">
         <item>Minimax</item>
         <item>Alpha Beta</item>

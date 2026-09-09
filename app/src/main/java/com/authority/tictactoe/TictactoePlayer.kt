@@ -1,19 +1,11 @@
 package com.authority.tictactoe
 
-class TictactoePlayer(val symbol: Char, gameType: String) {
-    val isBotPlayer = gameType == TictactoeUtil.DEFAULT_GAME_TYPE && symbol == 'O'
-    var playerInfo = when (gameType == TictactoeUtil.DEFAULT_GAME_TYPE) {
-        true -> "${if (symbol == 'X') "You" else "Bot"}: 0"
-        false -> "${if (symbol == 'X') "Player X" else "Player O"}: 0"
-    }
-    private val playerName = playerInfo.split(":")[0].trim()
-    private val playerScore: Int
-        get() {
-            return playerInfo.last().digitToInt()
-        }
-
-    fun isXPlayer(): Boolean {
-        return symbol == 'X'
+class TictactoePlayer(val symbol: Char, private val gameType: String) {
+    var score = 0
+    var nameScore = "${playerName()}: $score"
+    val isBotPlayer = gameType == TictactoeUtil.DEFAULT_GAME_TYPE && symbol == TictactoeUtil.O
+    fun isX(): Boolean {
+        return symbol == TictactoeUtil.X
     }
 
     fun botWillPlay(board: Array<Array<Char?>>, algorithm: String?): Int {
@@ -25,11 +17,24 @@ class TictactoePlayer(val symbol: Char, gameType: String) {
         }
     }
 
-    fun incrementScore() {
-        playerInfo = "${playerName}:\t ${playerScore + 1}"
+    fun updateNameScore() {
+        nameScore = "${playerName()}:\t ${++score}"
     }
 
-    fun getWinStr(): String {
-        return "${playerInfo.split(":")[0]} Won!"
+    fun getWinStr(isGame: Boolean): String {
+        val str = if (isGame) "the game" else "this round"
+        return "${playerName()} Won ${str}!"
+    }
+
+    fun reset() {
+        score = 0
+        nameScore = "${playerName()}: $score"
+    }
+
+    private fun playerName(): String {
+        return when (gameType == TictactoeUtil.DEFAULT_GAME_TYPE) {
+            true -> if (symbol == 'X') "You" else "Bot"
+            false -> if (symbol == 'X') "Player X" else "Player O"
+        }
     }
 }

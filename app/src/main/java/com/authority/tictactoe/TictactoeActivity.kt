@@ -1,6 +1,7 @@
 package com.authority.tictactoe
 
 import android.animation.ObjectAnimator
+import android.graphics.drawable.Animatable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -26,6 +27,7 @@ class TictactoeActivity : AppCompatActivity() {
     private lateinit var scoreTVX: TextView
     private lateinit var scoreTVY: TextView
     private lateinit var winnerTV: TextView
+    private lateinit var roundsTV: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,8 +50,8 @@ class TictactoeActivity : AppCompatActivity() {
             intArrayOf(
                 R.id.a1, R.id.a2, R.id.a3, R.id.b1, R.id.b2, R.id.b3, R.id.c1, R.id.c2, R.id.c3
             ),
-            TictactoePlayer('X', playerType),
-            TictactoePlayer('O', playerType)
+            TictactoePlayer(TictactoeUtil.X, playerType),
+            TictactoePlayer(TictactoeUtil.O, playerType)
         )
         initializeViews()
     }
@@ -62,17 +64,21 @@ class TictactoeActivity : AppCompatActivity() {
     }
 
     fun boardTapped(view: View) {
-        if ((view is ImageButton) && view.drawable == null && !tictactoeGame.over()) {
+        if (view is ImageButton && view.drawable == null && !tictactoeGame.roundOver()) {
             if (TictactoeUtil.getPlaySound() && !tictactoeGame.currentPlayer.isBotPlayer)
                 CoroutineScope(Dispatchers.IO).launch { soundPlayer.play() }
 
             tictactoeGame.setCell(view.id, tictactoeGame.currentPlayer.symbol)
-            if (tictactoeGame.currentPlayer.isXPlayer()) {
-                view.setImageResource(R.drawable.tictactoe_x)
-                applyLLBackground(R.drawable.players_ll, R.drawable.active_players_ll)
+            if (tictactoeGame.currentPlayer.isX()) {
+                view.setImageResource(R.drawable.x_avd)
+                val bgAnim = view.drawable
+                if (bgAnim is Animatable) bgAnim.start()
+                updateLLBackground(R.drawable.players_ll, R.drawable.active_players_ll)
             } else {
-                view.setImageResource(R.drawable.tictactoe_o)
-                applyLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
+                view.setImageResource(R.drawable.o_avd)
+                val bgAnim = view.drawable
+                if (bgAnim is Animatable) bgAnim.start()
+                updateLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
             }
 
             checkForGameOver()
@@ -91,49 +97,82 @@ class TictactoeActivity : AppCompatActivity() {
                 tictactoeGame.setCell(viewId, null)
                 findViewById<ImageButton>(viewId).setImageDrawable(null)
             }
+            if (tictactoeGame.over()) {
+                tictactoeGame.reset()
+                scoreTVX.text = tictactoeGame.xPlayer.nameScore
+                scoreTVY.text = tictactoeGame.oPlayer.nameScore
+            }
+            roundsTV.text = String.format(
+                resources.getStringArray(R.array.round_tv_text)[0],
+                tictactoeGame.round + 1, TictactoeUtil.getRounds()
+            )
+            updateLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
+            restartBtnMB.text = resources.getStringArray(R.array.restart_btn_text)[0]
             tictactoeGame.currentPlayer = tictactoeGame.xPlayer
-            applyLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
-            restartBtnMB.text = "Restart"
             winnerTV.text = ""
         }
     }
 
     private fun initializeViews() {
-        winnerTV = findViewById(R.id.winnerTV)
+        winnerTV = findViewById<TextView>(R.id.winnerTV).apply { text = "" }
         scoreTVX = findViewById<TextView>(R.id.scoreTVX).apply {
-            text = tictactoeGame.xPlayer.playerInfo
+            text = tictactoeGame.xPlayer.nameScore
         }
         scoreTVY = findViewById<TextView>(R.id.scoreTVY).apply {
-            text = tictactoeGame.oPlayer.playerInfo
+            text = tictactoeGame.oPlayer.nameScore
         }
-        playerLLX = findViewById(R.id.playerLLX)
-        playerLLY = findViewById(R.id.playerLLY)
-        restartBtnMB = findViewById(R.id.restartBtn)
+        playerLLX = findViewById<LinearLayout>(R.id.playerLLX).apply {
+            background = getDrawable(R.drawable.active_players_ll)
+        }
+        playerLLY = findViewById<LinearLayout>(R.id.playerLLY).apply {
+            background = getDrawable(R.drawable.players_ll)
+        }
+        restartBtnMB = findViewById<MaterialButton>(R.id.restartBtn).apply {
+            text = resources.getStringArray(R.array.restart_btn_text)[0]
+        }
+        roundsTV = findViewById<TextView>(R.id.roundsTV).apply {
+            text = String.format(
+                resources.getStringArray(R.array.round_tv_text)[0],
+                tictactoeGame.round + 1, TictactoeUtil.getRounds()
+            )
+        }
     }
 
     private fun checkForGameOver() {
-        if (tictactoeGame.currentPlayerWins()) {
-            if (tictactoeGame.currentPlayer.isXPlayer()) updateWinnerInfo(
-                R.drawable.active_players_ll, R.drawable.players_ll, scoreTVX
-            ) else updateWinnerInfo(
-                R.drawable.players_ll, R.drawable.active_players_ll, scoreTVY
+        val roundOver = tictactoeGame.currentPlayerWins()
+        if (roundOver || tictactoeGame.allCellFilled()) {
+            tictactoeGame.round++
+            if (roundOver) {
+                tictactoeGame.currentPlayer.updateNameScore()
+                if (tictactoeGame.currentPlayer.isX()) {
+                    scoreTVX.text = tictactoeGame.currentPlayerInfo()
+                    updateLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
+                } else {
+                    scoreTVY.text = tictactoeGame.currentPlayerInfo()
+                    updateLLBackground(R.drawable.players_ll, R.drawable.active_players_ll)
+                }
+            }
+            updateWinnerInfo(roundOver)
+        } else tictactoeGame.nextPlayer()
+    }
+
+    private fun updateWinnerInfo(roundOver: Boolean) {
+        var winner: TictactoePlayer? = null
+        if (tictactoeGame.over()) {
+            winner = tictactoeGame.winner()
+            roundsTV.text = resources.getStringArray(R.array.round_tv_text)[1]
+            restartBtnMB.text = resources.getStringArray(R.array.restart_btn_text)[1]
+            updateWinnerTV(winner?.getWinStr(true) ?: getString(R.string.draw))
+        } else {
+            if (roundOver) winner = tictactoeGame.currentPlayer
+            updateWinnerTV(winner?.getWinStr(false) ?: getString(R.string.draw))
+            restartBtnMB.text = String.format(
+                resources.getStringArray(R.array.restart_btn_text)[2], tictactoeGame.round + 1
             )
-        } else if (tictactoeGame.allCellFilled()) updateWinnerInfo(
-            R.drawable.players_ll, R.drawable.players_ll, null
-        ) else tictactoeGame.nextPlayer()
+        }
     }
 
-    private fun updateWinnerInfo(drawXId: Int, drawYId: Int, scoreTV: TextView?) {
-        applyLLBackground(drawXId, drawYId)
-        restartBtnMB.text = "Play Again"
-        if (scoreTV != null) {
-            tictactoeGame.currentPlayer.incrementScore()
-            scoreTV.text = tictactoeGame.currentPlayer.playerInfo
-            applyWinnerTV(tictactoeGame.currentPlayer.getWinStr())
-        } else applyWinnerTV("Draw!")
-    }
-
-    private fun applyWinnerTV(winStr: String) {
+    private fun updateWinnerTV(winStr: String) {
         val delayMillis = 50L
         ObjectAnimator.ofFloat(winnerTV, "alpha", 0.4f, 1f, 0.4f)
             .apply {
@@ -145,16 +184,15 @@ class TictactoeActivity : AppCompatActivity() {
 
         var i = 0
         val handler = Handler(Looper.getMainLooper())
-        val runnable = object : Runnable {
+        handler.post(object : Runnable {
             override fun run() {
                 winnerTV.text = winStr.substring(0, i++)
                 if (i <= winStr.length) handler.postDelayed(this, delayMillis)
             }
-        }
-        handler.post(runnable)
+        })
     }
 
-    private fun applyLLBackground(drawXId: Int, drawYId: Int) {
+    private fun updateLLBackground(drawXId: Int, drawYId: Int) {
         playerLLX.apply { background = getDrawable(drawXId) }
         playerLLY.apply { background = getDrawable(drawYId) }
     }

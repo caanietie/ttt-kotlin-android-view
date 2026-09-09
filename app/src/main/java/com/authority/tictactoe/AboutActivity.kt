@@ -24,9 +24,6 @@ class AboutActivity : AppCompatActivity() {
     }
 
     fun toolbarBackBtnClick(view: View) {
-        if (view is MaterialButton) {
-            finish()
-        }
+        if (view is MaterialButton) finish()
     }
-
 }

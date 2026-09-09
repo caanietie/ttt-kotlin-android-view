@@ -34,7 +34,6 @@
             android:id="@+id/playerLLX"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/active_players_ll"
             android:orientation="vertical"
             android:paddingHorizontal="15dp"
             android:paddingVertical="10dp"
@@ -52,18 +51,30 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="cursive"
-                android:text="You: 0"
                 android:textAllCaps="true"
                 android:textColor="@color/soft_white"
-                android:textSize="20sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/roundsTV"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:fontFamily="cursive"
+            android:textAllCaps="true"
+            android:textColor="@color/soft_white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/playerLLY"
+            app:layout_constraintStart_toEndOf="@id/playerLLX"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <LinearLayout
             android:id="@+id/playerLLY"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/players_ll"
             android:orientation="vertical"
             android:paddingHorizontal="15dp"
             android:paddingVertical="10dp"
@@ -82,10 +93,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="cursive"
-                android:text="Bot: 0"
                 android:textAllCaps="true"
                 android:textColor="@color/soft_white"
-                android:textSize="20sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -98,7 +108,7 @@
         android:textAlignment="center"
         android:textAllCaps="true"
         android:textColor="@color/soft_white"
-        android:textSize="30sp"
+        android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="@id/tictactoe_board"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -229,7 +239,6 @@
         android:fontFamily="cursive"
         android:onClick="restartBtnClick"
         android:paddingVertical="10dp"
-        android:text="Restart"
         android:textAllCaps="true"
         android:textColor="@color/soft_white"
         android:textSize="18sp"
