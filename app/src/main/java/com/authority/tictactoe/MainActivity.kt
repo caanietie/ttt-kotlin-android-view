@@ -64,7 +64,8 @@ class MainActivity : AppCompatActivity() {
         TictactoeUtil.sharedPrefs.edit(true) {
             when (action) {
                 "COLOR_THEME" -> updateColorTheme(this, value as String)
-                "ALGORITHM" -> putString("ALGORITHM", value as String)
+                "ALGORITHM" -> putString(action, value as String)
+                "ROUNDS" -> putInt(action, value as Int)
                 "PLAY_SOUND", "VIBRATION", "PLAY_MUSIC" -> putBoolean(action, value as Boolean)
             }
             apply()

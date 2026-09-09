@@ -5,6 +5,7 @@ class TictactoeGame(
     val xPlayer: TictactoePlayer, val oPlayer: TictactoePlayer
 ) {
     var currentPlayer = xPlayer
+    var round = 0
     fun setCell(viewId: Int, symbol: Char?) {
         val idx = viewsId.indexOf(viewId)
         board[idx / 3][idx % 3] = symbol
@@ -14,15 +15,36 @@ class TictactoeGame(
         currentPlayer = if (currentPlayer == xPlayer) oPlayer else xPlayer
     }
 
-    fun over(): Boolean {
+    fun roundOver(): Boolean {
         return allCellFilled() || currentPlayerWins()
+    }
+
+    fun over(): Boolean {
+        return round == TictactoeUtil.getRounds()
     }
 
     fun currentPlayerWins(): Boolean {
         return TictactoeUtil.winner(board) == currentPlayer.symbol
     }
 
+    fun currentPlayerInfo(): String {
+        return currentPlayer.nameScore
+    }
+
     fun allCellFilled(): Boolean {
         return TictactoeUtil.allCellFilled(board)
+    }
+
+    fun winner(): TictactoePlayer? {
+        return if (xPlayer.score > oPlayer.score) xPlayer
+        else if (xPlayer.score < oPlayer.score) oPlayer
+        else null
+    }
+
+    fun reset() {
+        round = 0
+        xPlayer.reset()
+        oPlayer.reset()
+        currentPlayer = xPlayer
     }
 }

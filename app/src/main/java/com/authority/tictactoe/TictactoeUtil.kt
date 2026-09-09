@@ -8,12 +8,15 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.edit
 
 object TictactoeUtil {
+    const val X = 'X'
+    const val O = 'O'
     const val DEFAULT_GAME_TYPE = "Bot"
     const val DEFAULT_PLAY_SOUND = true
     const val DEFAULT_VIBRATION = false
     const val DEFAULT_ALGORITHM = "Easy"
     const val DEFAULT_PLAY_MUSIC = false
     const val DEFAULT_COLOR_THEME = "Dark"
+    const val DEFAULT_ROUNDS = 1
     lateinit var sharedPrefs: SharedPreferences
 
     fun initializeColorTheme(view: ConstraintLayout, bgColor: String) {
@@ -29,7 +32,6 @@ object TictactoeUtil {
             )
         }
     }
-
     fun initializeSharedPrefs(context: Context) {
         sharedPrefs = context.getSharedPreferences("TICTACTOE", MODE_PRIVATE)
         sharedPrefs.edit(true) {
@@ -43,12 +45,14 @@ object TictactoeUtil {
                 putBoolean("VIBRATION", DEFAULT_VIBRATION)
             if (!sharedPrefs.contains("PLAY_MUSIC"))
                 putBoolean("PLAY_MUSIC", DEFAULT_PLAY_MUSIC)
+            if (!sharedPrefs.contains("ROUNDS"))
+                putInt("ROUNDS", DEFAULT_ROUNDS)
             apply()
         }
     }
 
     fun getColorTheme(): String {
-        return sharedPrefs.getString("COLOR_THEME", DEFAULT_COLOR_THEME)!!
+        return sharedPrefs.getString("COLOR_THEME", DEFAULT_COLOR_THEME) as String
     }
 
     fun getAlgorithm(): String {
@@ -65,6 +69,10 @@ object TictactoeUtil {
 
     fun getPlayMusic(): Boolean {
         return sharedPrefs.getBoolean("PLAY_MUSIC", DEFAULT_PLAY_MUSIC)
+    }
+
+    fun getRounds(): Int {
+        return sharedPrefs.getInt("ROUNDS", DEFAULT_ROUNDS)
     }
 
     fun botWillPlay(board: Array<Array<Char?>>): Int {
