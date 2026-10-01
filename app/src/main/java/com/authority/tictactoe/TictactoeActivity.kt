@@ -65,24 +65,20 @@ class TictactoeActivity : AppCompatActivity() {
 
     fun boardTapped(view: View) {
         if (view is ImageButton && view.drawable == null && !tictactoeGame.roundOver()) {
-            if (TictactoeUtil.getPlaySound() && !tictactoeGame.currentPlayer.isBotPlayer)
+            if (TictactoeUtil.getPlaySound() && !tictactoeGame.currentPlayer.isBot)
                 CoroutineScope(Dispatchers.IO).launch { soundPlayer.play() }
 
             tictactoeGame.setCell(view.id, tictactoeGame.currentPlayer.symbol)
             if (tictactoeGame.currentPlayer.isX()) {
-                view.setImageResource(R.drawable.x_avd)
-                val bgAnim = view.drawable
-                if (bgAnim is Animatable) bgAnim.start()
+                performAnimation(view, R.drawable.x_avd)
                 updateLLBackground(R.drawable.players_ll, R.drawable.active_players_ll)
             } else {
-                view.setImageResource(R.drawable.o_avd)
-                val bgAnim = view.drawable
-                if (bgAnim is Animatable) bgAnim.start()
+                performAnimation(view, R.drawable.o_avd)
                 updateLLBackground(R.drawable.active_players_ll, R.drawable.players_ll)
             }
 
             checkForGameOver()
-            if (tictactoeGame.currentPlayer.isBotPlayer) {
+            if (tictactoeGame.currentPlayer.isBot) {
                 val idx = tictactoeGame.currentPlayer.botWillPlay(
                     tictactoeGame.board.clone(), TictactoeUtil.getAlgorithm()
                 )
@@ -170,6 +166,8 @@ class TictactoeActivity : AppCompatActivity() {
                 resources.getStringArray(R.array.restart_btn_text)[2], tictactoeGame.round + 1
             )
         }
+        val winInfo = TictactoeUtil.winner(tictactoeGame.board)
+        if (winner != null && winInfo != null) findWinningCombo(winner, winInfo.second)
     }
 
     private fun updateWinnerTV(winStr: String) {
@@ -195,5 +193,20 @@ class TictactoeActivity : AppCompatActivity() {
     private fun updateLLBackground(drawXId: Int, drawYId: Int) {
         playerLLX.apply { background = getDrawable(drawXId) }
         playerLLY.apply { background = getDrawable(drawYId) }
+    }
+
+    private fun findWinningCombo(winner: TictactoePlayer, winIdx: IntArray) {
+        tictactoeGame.viewsId.forEachIndexed { idx, viewId ->
+            if (idx in winIdx) performAnimation(
+                findViewById(viewId),
+                if (winner.isX()) R.drawable.x_win_avd else R.drawable.o_win_avd
+            )
+        }
+    }
+
+    private fun performAnimation(view: ImageButton, resId: Int) {
+        view.setImageResource(resId)
+        val bgAnim = view.drawable
+        if (bgAnim is Animatable) bgAnim.start()
     }
 }

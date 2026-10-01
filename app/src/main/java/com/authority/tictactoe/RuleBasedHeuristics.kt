@@ -29,9 +29,9 @@ object RuleBasedHeuristics {
         for (idx in 0..<board.size * board[0].size)
             if (board[idx / 3][idx % 3] == null) {
                 board[idx / 3][idx % 3] = player
-                val wins = TictactoeUtil.winner(board) == player
+                val winInfo = TictactoeUtil.winner(board)
+                if (winInfo != null && winInfo.first == player) return idx
                 board[idx / 3][idx % 3] = null
-                if (wins) return idx
             }
         return null
     }
@@ -40,9 +40,8 @@ object RuleBasedHeuristics {
         for (idx in 0..<board.size * board[0].size)
             if (board[idx / 3][idx % 3] == null) {
                 board[idx / 3][idx % 3] = 'O'
-                val winningThreats = countWinningThreats(board, 'O')
+                if (countWinningThreats(board, 'O') >= 2) return idx
                 board[idx / 3][idx % 3] = null
-                if (winningThreats >= 2) return idx
             }
         return null
     }
@@ -69,7 +68,8 @@ object RuleBasedHeuristics {
         for (idx in 0..<board.size * board[0].size)
             if (board[idx / 3][idx % 3] == null) {
                 board[idx / 3][idx % 3] = player
-                if (TictactoeUtil.winner(board) == player) count++
+                val winInfo = TictactoeUtil.winner(board)
+                if (winInfo != null && winInfo.first == player) count++
                 board[idx / 3][idx % 3] = null
             }
         return count

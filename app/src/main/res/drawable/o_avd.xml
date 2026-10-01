@@ -4,5 +4,5 @@
 
     <target
         android:name="o"
-        android:animation="@animator/o_anim" />
+        android:animation="@animator/trim_path_end_anim" />
 </animated-vector>

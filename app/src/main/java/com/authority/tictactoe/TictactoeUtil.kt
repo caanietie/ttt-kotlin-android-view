@@ -32,6 +32,7 @@ object TictactoeUtil {
             )
         }
     }
+
     fun initializeSharedPrefs(context: Context) {
         sharedPrefs = context.getSharedPreferences("TICTACTOE", MODE_PRIVATE)
         sharedPrefs.edit(true) {
@@ -89,16 +90,22 @@ object TictactoeUtil {
         return true
     }
 
-    fun winner(board: Array<Array<Char?>>): Char? {
-        for (row in board)
-            if (setOf(*row).size == 1 && row[0] != null) return row[0]
+    fun winner(board: Array<Array<Char?>>): Pair<Char, IntArray>? {
+        for (row in board.indices)
+            if (setOf(*board[row]).size == 1 && board[row][0] != null) return Pair(
+                board[row][0]!!, intArrayOf(row * 3, row * 3 + 1, row * 3 + 2)
+            )
         for (col in board[0].indices) {
             val s = setOf(board[0][col], board[1][col], board[2][col])
-            if (s.size == 1 && s.first() != null) return board[0][col]
+            if (s.size == 1 && s.first() != null) return Pair(
+                board[0][col]!!, intArrayOf(col, 3 + col, 6 + col)
+            )
         }
         for (dir in booleanArrayOf(true, false)) {
             val s = setOf(board[0][if (dir) 0 else 2], board[1][1], board[2][if (dir) 2 else 0])
-            if (s.size == 1 && s.first() != null) return board[1][1]
+            if (s.size == 1 && s.first() != null) return Pair(
+                board[1][1]!!, intArrayOf(if (dir) 0 else 2, 4, 6 + if (dir) 2 else 0)
+            )
         }
         return null
     }

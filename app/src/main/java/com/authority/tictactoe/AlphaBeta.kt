@@ -28,9 +28,10 @@ object AlphaBeta {
         var currentAlpha = alpha
         var currentBeta = beta
 
-        when (TictactoeUtil.winner(board)) {
-            '0' -> return 10 - depth // prefer faster wins
-            'X' -> return depth - 10 // prefer slower losses
+        val winInfo = TictactoeUtil.winner(board)
+        if (winInfo != null) {
+            if (winInfo.first == '0') return 10 - depth // prefer faster wins
+            if (winInfo.first == 'X') return depth - 10 // prefer slower losses
         }
 
         if (TictactoeUtil.allCellFilled(board)) return 0

@@ -3,7 +3,7 @@ package com.authority.tictactoe
 class TictactoePlayer(val symbol: Char, private val gameType: String) {
     var score = 0
     var nameScore = "${playerName()}: $score"
-    val isBotPlayer = gameType == TictactoeUtil.DEFAULT_GAME_TYPE && symbol == TictactoeUtil.O
+    val isBot = gameType == TictactoeUtil.DEFAULT_GAME_TYPE && symbol == TictactoeUtil.O
     fun isX(): Boolean {
         return symbol == TictactoeUtil.X
     }

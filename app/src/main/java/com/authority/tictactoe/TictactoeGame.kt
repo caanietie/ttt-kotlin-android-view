@@ -24,7 +24,8 @@ class TictactoeGame(
     }
 
     fun currentPlayerWins(): Boolean {
-        return TictactoeUtil.winner(board) == currentPlayer.symbol
+        val winInfo = TictactoeUtil.winner(board)
+        return winInfo != null && winInfo.first == currentPlayer.symbol
     }
 
     fun currentPlayerInfo(): String {

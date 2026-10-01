@@ -19,12 +19,13 @@ object Minimax {
     }
 
     private fun minimax(board: Array<Array<Char?>>, depth: Int, isMax: Boolean): Int {
-        when (TictactoeUtil.winner(board)) {
-            'O' -> return 10 - depth // prefer faster wins
-            'X' -> return depth - 10 // prefer slower losses
+        val winInfo = TictactoeUtil.winner(board)
+        if (winInfo != null) {
+            if (winInfo.first == 'O') return 10 - depth // prefer faster wins
+            if (winInfo.first == 'X') return depth - 10 // prefer slower losses
         }
 
-        if(TictactoeUtil.allCellFilled(board)) return 0
+        if (TictactoeUtil.allCellFilled(board)) return 0
 
         val numCells = board.size * board[0].size - 1
         if (isMax) { // Maximizing turn for O
