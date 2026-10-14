@@ -1,30 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="15dp">
+    tools:context=".SettingsActivity">
 
-    <TextView
-        android:id="@+id/settingsDialogHeader"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarBackBtn"
+        style="@style/Widget.MaterialComponents.Toolbar.Primary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="cursive"
-        android:text="Settings"
-        android:textAllCaps="true"
-        android:textSize="20sp"
-        android:textStyle="bold"
+        android:paddingVertical="10dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="toolbarBackBtnClick"
+            android:text="Settings"
+            android:textSize="18sp"
+            app:icon="@drawable/icon_back"
+            app:iconSize="30dp" />
+    </androidx.appcompat.widget.Toolbar>
 
     <LinearLayout
         android:id="@+id/soundSettingLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/settingsDialogHeader">
+        app:layout_constraintTop_toBottomOf="@id/toolbarBackBtn">
 
         <TextView
             android:layout_width="0dp"
@@ -49,6 +58,8 @@
         android:id="@+id/musicSetting"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/soundSettingLL">
 
@@ -76,6 +87,8 @@
         android:id="@+id/vibrationSettingLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/musicSetting">
 
@@ -99,9 +112,11 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/themeSettingLL"
+        android:id="@+id/colorThemeSettingLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vibrationSettingLL">
 
@@ -112,14 +127,14 @@
             android:drawablePadding="10dp"
             android:fontFamily="cursive"
             android:gravity="center_vertical"
-            android:labelFor="@id/themeSpinner"
+            android:labelFor="@id/colorThemeSpinner"
             android:text="Color Theme"
             android:textAllCaps="true"
             android:textSize="18sp"
             app:drawableStartCompat="@drawable/icon_dark_mode" />
 
         <Spinner
-            android:id="@+id/themeSpinner"
+            android:id="@+id/colorThemeSpinner"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:entries="@array/color_theme"
@@ -128,11 +143,44 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/gameThemeLL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/colorThemeSettingLL">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:drawablePadding="10dp"
+            android:fontFamily="cursive"
+            android:gravity="center_vertical"
+            android:labelFor="@id/gameThemeSpinner"
+            android:text="Game Theme"
+            android:textAllCaps="true"
+            android:textSize="18sp"
+            app:drawableStartCompat="@drawable/icon_dark_mode" />
+
+        <Spinner
+            android:id="@+id/gameThemeSpinner"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:entries="@array/game_theme"
+            android:gravity="end"
+            android:spinnerMode="dropdown" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/algorithmSettingLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/themeSettingLL">
+        app:layout_constraintTop_toBottomOf="@id/gameThemeLL">
 
         <TextView
             android:layout_width="0dp"
@@ -160,6 +208,8 @@
         android:id="@+id/numRoundsLL"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="20dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/algorithmSettingLL">
 
@@ -185,17 +235,4 @@
             android:maxLength="1"
             android:textAlignment="center" />
     </LinearLayout>
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/dismissSettingBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="cursive"
-        android:padding="10dp"
-        android:text="Done"
-        android:textAllCaps="true"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -16,6 +16,8 @@ object TictactoeUtil {
     const val DEFAULT_ALGORITHM = "Easy"
     const val DEFAULT_PLAY_MUSIC = false
     const val DEFAULT_COLOR_THEME = "Dark"
+    const val DEFAULT_GAME_THEME = "Classic"
+
     const val DEFAULT_ROUNDS = 1
     lateinit var sharedPrefs: SharedPreferences
 
@@ -38,6 +40,8 @@ object TictactoeUtil {
         sharedPrefs.edit(true) {
             if (!sharedPrefs.contains("COLOR_THEME"))
                 putString("COLOR_THEME", DEFAULT_COLOR_THEME)
+            if (!sharedPrefs.contains("GAME_THEME"))
+                putString("GAME_THEME", DEFAULT_GAME_THEME)
             if (!sharedPrefs.contains("ALGORITHM"))
                 putString("ALGORITHM", DEFAULT_ALGORITHM)
             if (!sharedPrefs.contains("PLAY_SOUND"))
@@ -56,8 +60,12 @@ object TictactoeUtil {
         return sharedPrefs.getString("COLOR_THEME", DEFAULT_COLOR_THEME) as String
     }
 
+    fun getGameTheme(): String {
+        return sharedPrefs.getString("GAME_THEME", DEFAULT_GAME_THEME) as String
+    }
+
     fun getAlgorithm(): String {
-        return sharedPrefs.getString("ALGORITHM", DEFAULT_ALGORITHM)!!
+        return sharedPrefs.getString("ALGORITHM", DEFAULT_ALGORITHM) as String
     }
 
     fun getPlaySound(): Boolean {

@@ -26,4 +26,14 @@
         <item>Light</item>
         <item>System</item>
     </string-array>
+
+    <string-array name="game_theme">
+        <item>Retro</item>
+        <item>Space</item>
+        <item>Fire</item>
+        <item>Nature</item>
+        <item>Ocean</item>
+        <item>Neon</item>
+        <item>Classic</item>
+    </string-array>
 </resources>
